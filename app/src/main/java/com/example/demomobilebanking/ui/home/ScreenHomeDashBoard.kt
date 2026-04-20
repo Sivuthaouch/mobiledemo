@@ -73,7 +73,8 @@ data object DashBoard: NavKey
 @Composable
 fun ScreenHomeDashBoard(
     modifier: Modifier = Modifier,
-    onTransferClicked : (DashBoardModel) -> Unit
+    onTransferClicked : (DashBoardModel) -> Unit,
+    onAccountClicked : () -> Unit
     ){
     var showSheet by remember { mutableStateOf(value = false) }
     Box(
@@ -96,7 +97,8 @@ fun ScreenHomeDashBoard(
             }
             item {
                 DashBoardMenu(
-                    onTransferClicked = onTransferClicked
+                    onTransferClicked = onTransferClicked,
+                    onAccountClicked = onAccountClicked
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 Row(
@@ -244,7 +246,8 @@ fun ScreenHomeDashBoard(
 @Composable
 fun DashBoardMenu(
     modifier: Modifier = Modifier,
-    onTransferClicked: (DashBoardModel) -> Unit
+    onTransferClicked: (DashBoardModel) -> Unit,
+    onAccountClicked: () -> Unit
 ){
     val items = remember {
         mutableStateListOf(
@@ -292,18 +295,29 @@ fun DashBoardMenu(
                         modifier = Modifier
                             .weight(1f)
                             .then(
-                                other = if (item.label == "Transfer") {
-                                    Modifier.clickable(
-                                        interactionSource = remember {
-                                            MutableInteractionSource()
-                                        },
-                                        indication = ripple(),
-                                        onClick = { onTransferClicked(item) }
-                                    )
-                                } else {
-                                    Modifier
+                                other = when (item.label) {
+                                    "Transfer" -> {
+                                        Modifier.clickable(
+                                            interactionSource = remember { MutableInteractionSource() },
+                                            indication = ripple(),
+                                            onClick = { onTransferClicked(item) }
+                                        )
+                                    }
+
+                                    "Account" -> {
+                                        Modifier.clickable(
+                                            interactionSource = remember { MutableInteractionSource() },
+                                            indication = ripple(),
+                                            onClick = {
+                                                onAccountClicked()
+                                            }
+                                        )
+                                    }
+
+                                    else -> Modifier
                                 }
                             )
+
                             .aspectRatio(ratio = 1f)
                             .border(
                                 border = BorderStroke(
@@ -953,6 +967,7 @@ fun AppearanceBottomSheet() {
 @Composable
 fun ScreenHomeDashBoardPreview(){
     ScreenHomeDashBoard(
-        onTransferClicked = { _ -> }
+        onTransferClicked = { _ -> },
+        onAccountClicked = {}
     )
 }

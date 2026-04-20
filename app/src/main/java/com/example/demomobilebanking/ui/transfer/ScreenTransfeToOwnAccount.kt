@@ -132,7 +132,6 @@ fun ScreenTransferToOwnAccount(
                         SelectAccountField()
                         Spacer(modifier = Modifier.height(10.dp))
                         OutlinedTextField(
-
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(horizontal = 16.dp)
@@ -419,7 +418,8 @@ fun AccountBottomSheet(
         Account(id = "001", name = "HEAN CHANTREA", accountNumber = "001 001 111", accountBalance = "200.00 USD", accountType = "Mobile Fixed Deposit",labelColor = Color(0xFFFFBD14)),
     )
     ModalBottomSheet(
-        onDismissRequest = onDismissRequest
+        onDismissRequest = onDismissRequest,
+        dragHandle = null
     ) {
         Column(
             modifier = modifier
@@ -440,7 +440,6 @@ fun AccountBottomSheet(
                         color = Color(0xFF999999)
                     )
             )
-
             Text(
                 text = "Select your account",
                 fontWeight = FontWeight.W700,
@@ -481,7 +480,6 @@ fun AccountBottomSheet(
                                         shape = RoundedCornerShape(topStart = 8.dp)
                                     )
                                     .fillMaxWidth()
-
                             )
                             Box(
                                 modifier = Modifier
@@ -546,9 +544,6 @@ fun AccountBottomSheet(
         }
     }
 }
-
-
-
 @Preview(showBackground = true)
 @Composable
 private fun ScreenTransferToOwnAccountPreview () {

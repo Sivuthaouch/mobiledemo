@@ -222,8 +222,6 @@ fun ScreenConfirmTransfer(
         }
     }
 }
-
-
 @Composable
 fun DisplayText(
     modifier: Modifier = Modifier,

@@ -47,7 +47,6 @@ fun ScreenMenuTransfer(
     modifier: Modifier = Modifier,
     onTransferToOwnAccountClicked: () -> Unit,
 ) {
-
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -199,7 +198,6 @@ fun TransferOptionItem(
             modifier = Modifier
                 .padding(vertical = 24.dp)
                 .padding(start = 14.dp)
-
         )
         Text(
             text = name,
@@ -210,9 +208,7 @@ fun TransferOptionItem(
                 .padding(start = 10.dp)
         )
     }
-
 }
-
 @Preview(showBackground = true)
 @Composable
 private fun ScreenMenuTransferPreview() {

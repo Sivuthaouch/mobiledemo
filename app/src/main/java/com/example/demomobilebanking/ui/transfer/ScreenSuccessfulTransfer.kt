@@ -113,7 +113,6 @@ fun ScreenSuccessfulTransfer(
                     modifier = Modifier
                         .size(50.dp)
                 )
-
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -159,7 +158,8 @@ fun ScreenSuccessfulTransfer(
             }
             Canvas(modifier = Modifier
                 .fillMaxWidth()
-                .height(1.dp)) {
+                .height(1.dp)
+            ) {
                 drawLine(
                     color = Color.Black,
                     start = Offset(x = 0f, y = 0f),
@@ -167,7 +167,6 @@ fun ScreenSuccessfulTransfer(
                     pathEffect = PathEffect.dashPathEffect(intervals = floatArrayOf(10f, 10f), phase = 0f)
                 )
             }
-
             DisplayField(
                 type = "Transaction ID:",
                 credential = "Jack",
@@ -241,20 +240,19 @@ fun ScreenSuccessfulTransfer(
             )
             DisplayField(
                 type = "To account:",
-                credential = "08 Aug 2024 | 2:37PM",
+                credential = "ALBERT FLORES \n 012 222 2222 | USD \n To ABA Bank",
                 modifier = Modifier
                     .padding( horizontal = 16.dp)
                     .padding(top = 10.dp)
             )
             DisplayField(
-                type = "Debit amount:",
-                credential = "08 Aug 2024 | 2:37PM",
+                type = "Remark:",
+                credential = "For monthly expenses",
                 modifier = Modifier
                     .padding( horizontal = 16.dp)
                     .padding(top = 10.dp, bottom = 16.dp)
             )
         }
-
         Row(
             modifier = Modifier
                 .fillMaxWidth()

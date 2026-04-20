@@ -8,6 +8,10 @@ import androidx.core.view.WindowCompat
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import com.example.demomobilebanking.ui.account.Account
+import com.example.demomobilebanking.ui.account.ScreenAccount
+import com.example.demomobilebanking.ui.account.ScreenTransaction
+import com.example.demomobilebanking.ui.account.Transaction
 import com.example.demomobilebanking.ui.enrollment.ScreenEnrollment
 import com.example.demomobilebanking.ui.forgetpassword.ForgetPassword
 import com.example.demomobilebanking.ui.forgetpassword.ResetPWSuccess
@@ -155,6 +159,11 @@ class MainActivity : ComponentActivity() {
                                 backstack.add(
                                     element = MenuTransfer
                                 )
+                            },
+                            onAccountClicked = {
+                                backstack.add(
+                                    element = Account
+                                )
                             }
                         )
                     }
@@ -204,6 +213,20 @@ class MainActivity : ComponentActivity() {
                                     entry !is DashBoard
                                 }
                             }
+                        )
+                    }
+                    entry <Account>{
+                        ScreenAccount(
+                            onTransactionClicked = {
+                                backstack.add(
+                                    element = Transaction
+                                )
+                            }
+                        )
+                    }
+                    entry<Transaction> {
+                        ScreenTransaction(
+
                         )
                     }
                 }
