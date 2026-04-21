@@ -55,14 +55,13 @@ import com.example.demomobilebanking.ui.basic_components.convertMillisToDate
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 
-@Serializable
-data object Transaction : NavKey
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ScreenTransaction(
     modifier: Modifier = Modifier,
-
+    onBack : () -> Unit
 ) {
     var showSheet by remember { mutableStateOf(value = false) }
     var showFilterDialog by remember { mutableStateOf(value = false) }
@@ -136,6 +135,14 @@ fun ScreenTransaction(
                     tint = Color.White,
                     modifier = Modifier
                         .padding(all = 16.dp)
+                        .clickable(
+                            interactionSource = remember {
+                                MutableInteractionSource()
+                            },
+                            indication = ripple(),
+                            onClick = onBack
+
+                        )
                 )
                 Text(
                     text = "Transaction",
@@ -616,5 +623,6 @@ fun ScreenTransaction(
 @Composable
 private fun ScreenTransactionPreview() {
     ScreenTransaction(
+        onBack = {}
     )
 }

@@ -47,8 +47,7 @@ data object SuccessfulTransfer : NavKey
 
 @Composable
 fun ScreenSuccessfulTransfer(
-    modifier: Modifier = Modifier,
-    onBackToAccount : () -> Unit
+    modifier: Modifier = Modifier
 ) {
     Column(
         modifier = modifier
@@ -324,7 +323,7 @@ fun ScreenSuccessfulTransfer(
                         MutableInteractionSource()
                     },
                     indication = ripple(),
-                    onClick = onBackToAccount
+                    onClick = {}
                 )
                 .background(
                     shape = RoundedCornerShape(size = 16.dp),
@@ -385,6 +384,5 @@ fun DisplayField(
 @Composable
 private fun ScreenSuccessfulTransferPreview() {
     ScreenSuccessfulTransfer(
-        onBackToAccount = {}
     )
 }

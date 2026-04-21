@@ -71,13 +71,13 @@ import com.example.demomobilebanking.ui.home.SimpleDonutChart
 import kotlinx.serialization.Serializable
 
 
-@Serializable
-data object Account : NavKey
+
 
 @Composable
 fun ScreenAccount(
     modifier: Modifier = Modifier,
-    onTransactionClicked : () -> Unit
+    onTransactionClicked : () -> Unit,
+    onBackClicked : () -> Unit
 ) {
     var showDialog by remember { mutableStateOf(value = false) }
     val accountList = listOf(
@@ -109,7 +109,9 @@ fun ScreenAccount(
                 .fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            TopAppBar()
+            TopAppBar(
+                onBack = onBackClicked
+            )
             SegmentedExample()
             Row(
                 modifier = Modifier
@@ -525,7 +527,8 @@ fun AccountInformationDialog(
 }
 @Composable
 fun TopAppBar(
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onBack : () -> Unit
 ) {
 
     Row(
@@ -540,6 +543,13 @@ fun TopAppBar(
             tint = Color.White,
             modifier = Modifier
                 .padding(all = 16.dp)
+                .clickable(
+                    interactionSource = remember {
+                        MutableInteractionSource()
+                    },
+                    indication = ripple(),
+                    onClick = {onBack()}
+                )
         )
         Spacer(modifier = Modifier.weight(1f))
         Row(
@@ -668,6 +678,7 @@ private fun AccountInformationDialogPreview() {
 @Composable
 private fun ScreenAccountPreview() {
     ScreenAccount(
-        onTransactionClicked = {}
+        onTransactionClicked = {},
+        onBackClicked = {}
     )
 }
